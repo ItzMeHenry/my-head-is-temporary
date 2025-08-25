@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyHeadIsTemporary</title>
+
+  <!-- Font đẹp -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Video nền */
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* Lớp phủ đen */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      z-index: -1;
+      opacity: 1;
+      transition: opacity 3s ease;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Nút click */
+    .enter-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 20px 40px;
+      font-size: 24px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.8s ease;
+      z-index: 10;
+    }
+    .enter-btn:hover {
+      background: rgba(255,0,100,0.8);
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+    .enter-btn.fadeout {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Nội dung chính */
+    .content {
+      display: none;
+      opacity: 0;
+      transition: opacity 3s ease;
+      z-index: 5;
+      position: relative;
+      margin-top: 6%;
+      display: flex;
+      justify-content: center;
+    }
+    .content.show {
+      opacity: 1;
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: rgba(0,0,0,0.7);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 350px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      text-align: center;
+      color: white;
+    }
+
+    .banner {
+      width: 100%;
+      height: 120px;
+      background: url("https://picsum.photos/800/200?blur") center/cover;
+      position: relative;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 5px solid #111;
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .profile-info {
+      margin-top: 60px;
+      padding: 20px;
+    }
+
+    .profile-info h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .profile-info p {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Social links */
+    .social-links {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+    .social-links a {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      background: rgba(255,0,100,0.8);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Video nền -->
+  <video muted loop playsinline autoplay class="bg-video" id="bg-video">
+    <source src="https://files.catbox.moe/3kj5cu.mp4" type="video/mp4">
+  </video>
+
+  <!-- Lớp phủ đen -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Nút bấm -->
+  <div class="enter-btn" id="enter-btn" onclick="showContent()">Enter</div>
+
+  <!-- Nội dung -->
+  <div class="content" id="content">
+    <div class="profile-card">
+      <div class="banner">
+        <img src="https://files.catbox.moe/vyrvuh.jpg" alt="avatar" class="avatar">
+      </div>
+      <div class="profile-info">
+        <h2>Henry Hxy</h2>
+        <p>❓MyHeartisNotFound❓</p>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@deptrainhatthegian004" target="_blank">YouTube</a>
+          <a href="https://www.facebook.com/profile.php?id=61575628397770" target="_blank">Facebook</a>
+          <a href="https://github.com/ItzMeHenry" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nhạc -->
+  <audio id="bg-music" loop>
+    <source src="https://files.catbox.moe/6z6zyv.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function showContent() {
+      let btn = document.getElementById("enter-btn");
+      btn.classList.add("fadeout");
+
+      document.getElementById("overlay").classList.add("hidden");
+
+      let content = document.getElementById("content");
+      content.style.display = "flex";
+      setTimeout(() => content.classList.add("show"), 200);
+
+      let music = document.getElementById("bg-music");
+      music.play();
+    }
+  </script>
+</body>
+</html>
